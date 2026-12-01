@@ -1,4 +1,5 @@
 {# cuentas/templates/cuentas/recuperar_completo.html — CONTRASEÑA CAMBIADA (HU-03). #}
+{# Paso 4 del flujo de recuperación: confirma el restablecimiento exitoso y ofrece volver al login. #}
 {% extends 'cuentas/base.html' %}
 {% block titulo %}Contraseña actualizada{% endblock %}
 
@@ -8,6 +9,7 @@
   <h1 id="titulo-completo">Contraseña actualizada</h1>
   <p class="subtitulo">Ya puedes iniciar sesión con tu nueva contraseña. La anterior dejó de funcionar.</p>
 
+  {# Botón directo para autenticarse con las nuevas credenciales #}
   <a href="{% url 'cuentas:login' %}" class="boton">Iniciar sesión</a>
 </section>
 {% endblock %}

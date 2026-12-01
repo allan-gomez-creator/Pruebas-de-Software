@@ -1,4 +1,7 @@
+{# tareas/templates/tareas/_calendario.html — PARCIAL REUTILIZABLE DEL CALENDARIO MENSUAL. #}
+{# Incluido tanto en lista.html como en calendario.html; usa el diccionario `calendario` generado en views.py. #}
 <div class="calendario-seccion" id="calendario-tareas" aria-labelledby="titulo-calendario">
+  {# Cabecera del mes activo y controles de navegación mediante parámetros GET (?anio=&mes=) #}
   <div class="calendario-cabecera">
     <h2 class="calendario-titulo" id="titulo-calendario">
       Calendario · {{ calendario.nombre_mes }} {{ calendario.anio }}
@@ -14,19 +17,23 @@
     <table class="calendario-tabla" aria-label="Calendario de tareas de {{ calendario.nombre_mes }} {{ calendario.anio }}">
       <thead>
         <tr>
+          {# Encabezados de lunes a domingo definidos en DIAS_SEMANA_ES #}
           {% for nombre_dia in calendario.dias_semana %}
           <th scope="col">{{ nombre_dia }}</th>
           {% endfor %}
         </tr>
       </thead>
       <tbody>
+        {# Recorre cada semana y cada celda diaria del mes #}
         {% for semana in calendario.semanas %}
         <tr>
           {% for celda in semana %}
+          {# Aplica clases diferenciales si el día pertenece a otro mes o si corresponde a la fecha actual #}
           <td class="calendario-dia{% if not celda.en_mes %} calendario-dia-fuera{% endif %}{% if celda.es_hoy %} calendario-dia-hoy{% endif %}"
               data-fecha="{{ celda.fecha|date:'Y-m-d' }}">
             <div class="calendario-numero">{{ celda.dia }}</div>
             {% if celda.tareas %}
+            {# Eventos/tareas activas en esta fecha; cada atributo data-* facilita la verificación en pruebas #}
             <div class="calendario-eventos">
               {% for t in celda.tareas %}
               <a href="{% url 'tareas:detalle' t.pk %}"

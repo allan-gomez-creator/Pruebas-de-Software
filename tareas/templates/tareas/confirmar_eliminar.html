@@ -1,10 +1,14 @@
+{# tareas/templates/tareas/confirmar_eliminar.html — CONFIRMACIÓN DE ELIMINACIÓN (CA-07 y CA-08). #}
+{# Se muestra ante una petición GET; solo al enviar el formulario POST se borra la tarea de la BD. #}
 {% extends 'cuentas/base.html' %}
 {% block titulo %}Eliminar tarea{% endblock %}
 
 {% block contenido %}
 <section class="tarjeta" aria-labelledby="titulo-eliminar">
   <h1 id="titulo-eliminar">¿Eliminar esta tarea?</h1>
+  {# Resume nombre y rango de fechas para evitar eliminaciones accidentales #}
   <p class="subtitulo">Vas a eliminar <strong>{{ tarea.nombre }}</strong> ({{ tarea.fecha_inicio|date:"d/m/Y" }} - {{ tarea.fecha_fin|date:"d/m/Y" }}). Esta acción no se puede deshacer.</p>
+  {# Formulario POST protegido con CSRF que ejecuta el borrado definitivo #}
   <form method="post">
     {% csrf_token %}
     <button type="submit" class="nav-boton">Sí, eliminar</button>

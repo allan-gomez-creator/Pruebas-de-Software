@@ -1,9 +1,12 @@
+{# tareas/templates/tareas/lista.html — LISTADO TABULAR Y CALENDARIO DE TAREAS PROPIAS (CA-03 y CA-06). #}
+{# Muestra todas las tareas del usuario autenticado en una tabla con acciones CRUD y debajo el calendario mensual. #}
 {% extends 'cuentas/base.html' %}
 {% block titulo %}Mis tareas{% endblock %}
 
 {% block contenido %}
 <section class="tarjeta tarjeta-calendario" aria-labelledby="titulo-tareas">
   <p class="etiqueta etiqueta-privada">Organizador de tareas</p>
+  {# Barra superior con accesos a la vista dedicada de calendario y al formulario de creación #}
   <div class="acciones-barra">
     <h1 id="titulo-tareas" style="margin:0;">Mis tareas</h1>
     <div style="display:flex; gap:8px;">
@@ -13,6 +16,7 @@
   </div>
 
   {% if tareas %}
+  {# Tabla responsiva con las tareas del usuario ordenadas cronológicamente #}
   <div style="overflow-x:auto;">
     <table class="tabla-tareas" id="listado-tareas">
       <thead>
@@ -27,11 +31,13 @@
           <td>{{ tarea.fecha_inicio|date:"d/m/Y" }}</td>
           <td>{{ tarea.fecha_fin|date:"d/m/Y" }}</td>
           <td>
+            {# Insignia visual cuyo color varía según el estado de la tarea #}
             <span class="badge-estado {% if tarea.estado == 'Completada' %}badge-completada{% elif tarea.estado == 'En progreso' %}badge-progreso{% else %}badge-pendiente{% endif %}">
               {{ tarea.estado }}
             </span>
           </td>
           <td>
+            {# Acciones CRUD por fila: consultar detalle, editar o eliminar #}
             <a href="{% url 'tareas:detalle' tarea.pk %}">Ver</a> ·
             <a href="{% url 'tareas:editar' tarea.pk %}">Editar</a> ·
             <a href="{% url 'tareas:eliminar' tarea.pk %}">Eliminar</a>
@@ -42,9 +48,11 @@
     </table>
   </div>
   {% else %}
+  {# Estado vacío cuando el usuario todavía no ha creado tareas #}
   <p class="subtitulo">Aún no tienes tareas. Crea la primera con el botón "Nueva tarea".</p>
   {% endif %}
 
+  {# Calendario mensual sincronizado con las mismas tareas listadas arriba #}
   {% include 'tareas/_calendario.html' %}
 </section>
 {% endblock %}

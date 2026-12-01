@@ -1,9 +1,12 @@
+{# tareas/templates/tareas/calendario.html — VISTA DEDICADA DEL CALENDARIO MENSUAL (CA-03 y CA-06). #}
+{# Extiende la plantilla base y reutiliza el parcial _calendario.html para mostrar la cuadrícula del mes. #}
 {% extends 'cuentas/base.html' %}
 {% block titulo %}Calendario de tareas{% endblock %}
 
 {% block contenido %}
 <section class="tarjeta tarjeta-calendario" aria-labelledby="titulo-vista-calendario">
   <p class="etiqueta etiqueta-privada">Organizador de tareas</p>
+  {# Encabezado con accesos rápidos al listado tabular y a la creación de una nueva tarea #}
   <div class="acciones-barra">
     <h1 id="titulo-vista-calendario" style="margin:0;">Calendario de tareas</h1>
     <div style="display:flex; gap:8px;">
@@ -12,6 +15,7 @@
     </div>
   </div>
 
+  {# Incluye la cuadrícula mensual interactiva construida por construir_calendario_mensual() #}
   {% include 'tareas/_calendario.html' %}
 </section>
 {% endblock %}

@@ -1,3 +1,5 @@
+{# tareas/templates/tareas/formulario.html — FORMULARIO REUTILIZABLE DE CREACIÓN Y EDICIÓN (CA-01, CA-02, CA-05). #}
+{# La bandera booleana `modo_edicion` adapta títulos y botones según se esté creando o editando una tarea. #}
 {% extends 'cuentas/base.html' %}
 {% block titulo %}{% if modo_edicion %}Editar tarea{% else %}Nueva tarea{% endif %}{% endblock %}
 
@@ -5,11 +7,14 @@
 <section class="tarjeta" aria-labelledby="titulo-form">
   <p class="etiqueta etiqueta-privada">{% if modo_edicion %}Modificar tarea{% else %}Organizador de tareas{% endif %}</p>
   <h1 id="titulo-form">{% if modo_edicion %}Editar tarea{% else %}Nueva tarea{% endif %}</h1>
+  {# novalidate delega los mensajes de error al servidor (TareaForm) para mantener uniformidad #}
   <form method="post" novalidate>
     {% csrf_token %}
+    {# Errores globales del formulario (si los hubiera) #}
     {% if form.non_field_errors %}
       {% for error in form.non_field_errors %}<p class="error">{{ error }}</p>{% endfor %}
     {% endif %}
+    {# Cada campo reutiliza el parcial _campo.html con etiqueta, widget y mensajes de error #}
     {% include 'cuentas/_campo.html' with campo=form.nombre %}
     {% include 'cuentas/_campo.html' with campo=form.descripcion %}
     {% include 'cuentas/_campo.html' with campo=form.fecha_inicio %}

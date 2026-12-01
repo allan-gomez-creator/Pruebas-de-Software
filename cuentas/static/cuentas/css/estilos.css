@@ -180,15 +180,19 @@ h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; }
 .pie { padding: 20px 16px; text-align: center; font-size: 13px; color: var(--tinta-suave); }
 
 /* ---------- Listado de tareas y Calendario (Sprint 3) ---------- */
+/* Barra superior de acciones del listado/calendario (título + botones) */
 .acciones-barra { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+/* Tabla principal de tareas del usuario */
 .tabla-tareas { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 15px; }
 .tabla-tareas th, .tabla-tareas td { padding: 10px 8px; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: middle; }
 .tabla-tareas th { font-size: 13px; color: var(--tinta-suave); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+/* Insignias de estado (CA-10): amarillo = Pendiente, azul = En progreso, verde = Completada */
 .badge-estado { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
 .badge-pendiente { background: var(--aviso-suave); color: #7a5a00; }
 .badge-progreso { background: #e0f2fe; color: #0369a1; }
 .badge-completada { background: var(--acento-suave); color: var(--acento); }
 
+/* Separador superior y barra de navegación mensual del calendario */
 .calendario-seccion { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--borde); }
 .calendario-cabecera { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
 .calendario-titulo { margin: 0; font-size: 20px; font-weight: 700; }
@@ -196,13 +200,17 @@ h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; }
 .calendario-nav a { text-decoration: none; padding: 6px 12px; border: 1px solid var(--borde); border-radius: 8px; font-size: 14px; color: var(--tinta); background: var(--superficie); }
 .calendario-nav a:hover { background: var(--fondo); }
 
+/* Cuadrícula de 7 columnas fijas (Lun..Dom) para el calendario mensual */
 .calendario-tabla { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .calendario-tabla th { padding: 8px 4px; text-align: center; font-size: 13px; color: var(--tinta-suave); border-bottom: 1px solid var(--borde); }
 .calendario-dia { height: 96px; vertical-align: top; padding: 6px; border: 1px solid var(--borde); background: #fff; }
+/* Días pertenecientes al mes anterior o siguiente se atenúan visualmente */
 .calendario-dia-fuera { background: var(--fondo); color: var(--tinta-suave); opacity: 0.65; }
+/* Resalta el día actual con un borde interno verde */
 .calendario-dia-hoy { background: #fafdfb; box-shadow: inset 0 0 0 2px var(--acento); }
 .calendario-numero { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--tinta-suave); }
 .calendario-dia-hoy .calendario-numero { color: var(--acento); font-weight: 700; }
+/* Lista vertical de etiquetas de tareas dentro de cada celda del día */
 .calendario-eventos { display: flex; flex-direction: column; gap: 3px; }
 .calendario-evento {
   display: block;
@@ -211,10 +219,11 @@ h1 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; }
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
+  white-space: nowrap;     /* evita que títulos largos rompan la altura de la celda */
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: ellipsis; /* muestra "..." si el nombre supera el ancho del día */
 }
+/* Colores de cada evento en el calendario según el estado de la tarea */
 .calendario-evento-pendiente { background: var(--aviso-suave); color: #7a5a00; border-left: 3px solid #d97706; }
 .calendario-evento-progreso { background: #e0f2fe; color: #0369a1; border-left: 3px solid #0284c7; }
 .calendario-evento-completada { background: var(--acento-suave); color: var(--acento); border-left: 3px solid var(--acento); }

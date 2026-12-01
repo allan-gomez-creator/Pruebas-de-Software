@@ -1,4 +1,5 @@
 {# cuentas/templates/cuentas/recuperar_form.html — SOLICITAR RECUPERACIÓN (HU-03). #}
+{# Paso 1 (CA-03.1): formulario donde el usuario ingresa su correo para pedir el enlace de restablecimiento. #}
 {% extends 'cuentas/base.html' %}
 {% block titulo %}Recuperar contraseña{% endblock %}
 
@@ -8,12 +9,14 @@
   <h1 id="titulo-recuperar">Recupera tu contraseña</h1>
   <p class="subtitulo">Escribe el correo de tu cuenta y te enviaremos un enlace para crear una nueva contraseña.</p>
 
+  {# Errores generales del formulario de recuperación #}
   {% if form.non_field_errors %}
     <div class="alerta" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>
   {% endif %}
 
   <form method="post" novalidate>
     {% csrf_token %}
+    {# Campo de correo renderizado mediante el parcial reutilizable #}
     {% include 'cuentas/_campo.html' with campo=form.email %}
     <button type="submit" class="boton">Enviar enlace</button>
   </form>

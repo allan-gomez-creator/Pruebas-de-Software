@@ -1,4 +1,5 @@
 {# cuentas/templates/cuentas/recuperar_enviado.html — MENSAJE GENÉRICO (HU-03). #}
+{# Paso 2 (CA-03.2): se muestra siempre el mismo texto, exista o no la cuenta, para no revelar correos. #}
 {% extends 'cuentas/base.html' %}
 {% block titulo %}Revisa tu correo{% endblock %}
 
@@ -6,6 +7,7 @@
 <section class="tarjeta" aria-labelledby="titulo-enviado">
   <p class="etiqueta">HU-03</p>
   <h1 id="titulo-enviado">Revisa tu correo</h1>
+  {# Informa la vigencia (30 min, definida en PASSWORD_RESET_TIMEOUT) y el uso único del enlace #}
   <p class="subtitulo">Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.
   El enlace es de un solo uso y expira en 30 minutos.</p>
 

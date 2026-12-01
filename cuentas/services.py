@@ -44,16 +44,20 @@ class LimitadorIntentosService:
     @staticmethod
     def obtener_ip_cliente(request: HttpRequest | None) -> str:
         """Obtiene la dirección IP del cliente a partir de la petición HTTP."""
+        # Si no hay objeto request (ej. pruebas directas), usa localhost como valor seguro.
         if request is None:
             return '127.0.0.1'
+        # Si la app está detrás de un proxy inverso, la primera IP de X-Forwarded-For es la del cliente.
         x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
         if x_forwarded_for:
             return x_forwarded_for.split(',')[0].strip() or '127.0.0.1'
+        # En conexiones directas, REMOTE_ADDR contiene la IP de origen.
         return (request.META.get('REMOTE_ADDR') or '127.0.0.1').strip()
 
     @classmethod
     def obtener_registro(cls, email: str, ip_address: str) -> IntentoAcceso | None:
         """Busca el registro de intentos para la combinación (cuenta, IP)."""
+        # Normaliza correo e IP para evitar duplicados por mayúsculas o espacios.
         email_norm = normalizar_email(email)
         ip_norm = (ip_address or '127.0.0.1').strip()
         return IntentoAcceso.objects.filter(
@@ -70,8 +74,10 @@ class LimitadorIntentosService:
           ventana de 15 minutos expiró), reinicia el estado automáticamente y
           devuelve False para permitir un nuevo intento de inicio de sesión.
         """
+        # Permite inyectar una fecha fija (`ahora`) para facilitar pruebas unitarias deterministas.
         momento = ahora or timezone.now()
         registro = cls.obtener_registro(email, ip_address)
+        # Si nunca ha tenido fallos registrados, no existe bloqueo.
         if registro is None:
             return False
 
@@ -110,10 +116,12 @@ class LimitadorIntentosService:
         email_norm = normalizar_email(email)
         ip_norm = (ip_address or '127.0.0.1').strip()
 
+        # Transacción atómica para evitar condiciones de carrera si llegan fallos simultáneos.
         with transaction.atomic():
             registro = cls.obtener_registro(email_norm, ip_norm)
 
             if registro is None:
+                # Primer intento fallido histórico para esta combinación (cuenta, IP).
                 registro = IntentoAcceso(
                     email=email_norm,
                     ip_address=ip_norm,
@@ -134,11 +142,13 @@ class LimitadorIntentosService:
                 )
 
                 if bloqueo_vencido or ventana_vencida or registro.intentos_fallidos == 0:
+                    # Comienza una ventana limpia desde este fallo (contador reiniciado en 1).
                     registro.intentos_fallidos = 1
                     registro.primer_intento_en = momento
                     registro.ultimo_intento_en = momento
                     registro.bloqueado_hasta = None
                 else:
+                    # Aún dentro de la ventana activa: acumula el fallo consecutivo.
                     registro.intentos_fallidos += 1
                     registro.ultimo_intento_en = momento
 
@@ -155,6 +165,7 @@ class LimitadorIntentosService:
         """CA-05.5: Un inicio de sesión exitoso reinicia el contador correspondiente."""
         momento = ahora or timezone.now()
         registro = cls.obtener_registro(email, ip_address)
+        # Solo actualiza si existía un registro previo de fallos para esa (cuenta, IP).
         if registro is not None:
             registro.intentos_fallidos = 0
             registro.bloqueado_hasta = None
